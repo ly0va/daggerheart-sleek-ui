@@ -54,6 +54,10 @@
     {
       "name": "PasoK",
       "flags": {}
+    },
+    {
+      "name": "ly0va",
+      "flags": {}
     }
   ],
   "description": "<p>UI/UX improvements for Foundryborne's actor sheets</p>",
