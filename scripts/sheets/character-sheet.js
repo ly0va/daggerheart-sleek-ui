@@ -159,12 +159,14 @@ export function registerCharacterSheet() {
       const communityFeatures = sheetLists?.communityFeatures?.values || [];
       const allClassFeatures = sheetLists?.classFeatures?.values || [];
       const allSubclassFeatures = sheetLists?.subclassFeatures?.values || [];
+      const allMulticlassClassFeatures = sheetLists?.multiclassFeatures?.values;
+      const allMulticlassSubclassFeatures = sheetLists?.multiclassSubclassFeatures?.values;
       const extraFeatures = sheetLists?.features?.values || [];
 
       const classFeatures = allClassFeatures.filter((f) => !f.system.multiclassOrigin);
-      const multiclassClassFeatures = allClassFeatures.filter((f) => f.system.multiclassOrigin);
+      const multiclassClassFeatures = allMulticlassClassFeatures ?? allClassFeatures.filter((f) => f.system.multiclassOrigin);
       const subclassFeatures = allSubclassFeatures.filter((f) => !f.system.multiclassOrigin);
-      const multiclassSubclassFeatures = allSubclassFeatures.filter((f) => f.system.multiclassOrigin);
+      const multiclassSubclassFeatures = allMulticlassSubclassFeatures ?? allSubclassFeatures.filter((f) => f.system.multiclassOrigin);
 
       const createFeatureData = async (item, tags) => {
         let hopeCost = 0;
